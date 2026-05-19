@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moawiah Aldweri | Full-Stack Mobile Developer</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --primary: #38bdf8;
+            --secondary: #818cf8;
+            --success: #34d399;
+            --primary-glow: rgba(56, 189, 248, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding-bottom: 60px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        header {
+            padding: 80px 0 40px 0;
+            text-align: center;
+            border-bottom: 1px solid #334155;
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        .profile-title {
+            font-size: 2.5rem;
+            color: var(--text-main);
+            margin-bottom: 10px;
+        }
+
+        .profile-subtitle {
+            font-size: 1.3rem;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .bio {
+            max-width: 700px;
+            margin: 0 auto 25px auto;
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        .contact-badges {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: var(--card-bg);
+            padding: 8px 16px;
+            border-radius: 20px;
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.9rem;
+            border: 1px solid #334155;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .badge:hover {
+            border-color: var(--primary);
+            background: #1e293b80;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px var(--primary-glow);
+        }
+
+        section {
+            padding: 60px 0;
+            border-bottom: 1px solid #334155;
+        }
+
+        section h2 {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            color: var(--text-main);
+            display: inline-block;
+            border-bottom: 3px solid var(--primary);
+            padding-bottom: 5px;
+            animation: fadeIn 1s ease-in-out both;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-card {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #334155;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        .skills-grid .skill-card:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .skills-grid .skill-card:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .skills-grid .skill-card:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        .skills-grid .skill-card:nth-child(4) {
+            animation-delay: 0.4s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary);
+            box-shadow: 0 8px 24px rgba(56, 189, 248, 0.08);
+        }
+
+        .skill-card h3 {
+            color: var(--primary);
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #334155;
+            padding-bottom: 5px;
+        }
+
+        .skill-card ul {
+            list-style: none;
+        }
+
+        .skill-card ul li {
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            transition: transform 0.2s ease;
+        }
+
+        .skill-card:hover ul li {
+            transform: translateX(2px);
+        }
+
+        .skill-card ul li::before {
+            content: "•";
+            color: var(--secondary);
+            font-weight: bold;
+            display: inline-block;
+            width: 15px;
+        }
+
+        .projects-list {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            border-radius: 8px;
+            border: 1px solid #334155;
+            padding: 25px;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        .projects-list .project-card:nth-child(1) {
+            animation-delay: 0.2s;
+        }
+
+        .projects-list .project-card:nth-child(2) {
+            animation-delay: 0.3s;
+        }
+
+        .projects-list .project-card:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        .projects-list .project-card:nth-child(4) {
+            animation-delay: 0.5s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-4px) scale(1.005);
+            border-color: #475569;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2), 0 0 1px rgba(255, 255, 255, 0.1) inset;
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .project-title {
+            font-size: 1.4rem;
+            color: var(--text-main);
+            transition: color 0.3s ease;
+        }
+
+        .project-card:hover .project-title {
+            color: var(--primary);
+        }
+
+        .project-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            background: #0f172a;
+            color: var(--primary);
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            border: 1px solid #334155;
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover .tag {
+            border-color: var(--primary);
+            background: rgba(56, 189, 248, 0.05);
+        }
+
+        .project-desc {
+            color: var(--text-muted);
+            margin-bottom: 15px;
+            font-size: 1rem;
+        }
+
+        .achievements-title {
+            color: var(--secondary);
+            font-size: 0.95rem;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .achievements-list {
+            padding-left: 20px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .achievements-list li {
+            margin-bottom: 6px;
+            transition: transform 0.2s ease;
+        }
+
+        .project-card:hover .achievements-list li {
+            transform: translateX(3px);
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            animation: fadeIn 1.2s ease-in-out both;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container">
+            <h1 class="profile-title">Moawiah Aldweri</h1>
+            <p class="profile-subtitle">Full-Stack Mobile Developer</p>
+            <p class="bio">Full-Stack Mobile Developer with 3 years of experience in building high-performance,
+                scalable, and secure applications. Passionate about writing clean architecture, designing optimal
+                databases, and managing robust cloud infrastructures.</p>
+            <div class="contact-badges">
+                <a href="mailto:aldwiriymoaweah@gmail.com" class="badge">📧 Email</a>
+                <a href="https://www.linkedin.com/in/moaweahaldweri/" target="_blank" class="badge">💼 LinkedIn</a>
+                <a href="https://github.com/Moawiah999" target="_blank" class="badge">💻 GitHub</a>
+            </div>
+        </div>
+    </header>
+
+    <section>
+        <div class="container">
+            <h2>Technical Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h3>Frontend (Mobile)</h3>
+                    <ul>
+                        <li>Flutter & Dart</li>
+                        <li>BLoC / Cubit</li>
+                        <li>Clean Architecture</li>
+                        <li>REST APIs Integration</li>
+                    </ul>
+                </div>
+                <div class="skill-card">
+                    <h3>Backend & DB</h3>
+                    <ul>
+                        <li>Node.js / Express</li>
+                        <li>PostgreSQL (RDS)</li>
+                        <li>RESTful API Design</li>
+                    </ul>
+                </div>
+                <div class="skill-card">
+                    <h3>Cloud & DevOps</h3>
+                    <ul>
+                        <li>AWS (EC2, S3)</li>
+                        <li>CloudFront CDN</li>
+                        <li>GitHub Actions CI/CD</li>
+                    </ul>
+                </div>
+                <div class="skill-card">
+                    <h3>Engineering & Standards</h3>
+                    <ul>
+                        <li>Git & GitHub</li>
+                        <li>Performance Optimization</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <h2>Featured Projects</h2>
+            <div class="projects-list">
+
+                <!-- Project 1: Mahallak -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3 class="project-title">🏬 Mahallak (E-Commerce Platform)</h3>
+                        <div class="project-tags">
+                            <span class="tag">Flutter</span>
+                            <span class="tag">Node.js</span>
+                            <span class="tag">PostgreSQL</span>
+                            <span class="tag">AWS S3/CloudFront</span>
+                        </div>
+                    </div>
+                    <p class="project-desc">A comprehensive E-commerce ecosystem connecting shop owners with consumers.
+                        I completely architected, designed, and built the robust backend system and its underlying
+                        database infrastructure from scratch.</p>
+                    <p class="achievements-title">Key Technical Solutions & Achievements:</p>
+                    <ul class="achievements-list">
+                        <li>Independently developed the scalable backend services using <b>Node.js (Express)</b> and
+                            designed a performant, highly-optimized relational schema in <b>PostgreSQL</b>.</li>
+                        <li>Designed the client-side mobile application architecture using <b>Flutter</b> with
+                            <b>Cubit</b> for state management to guarantee absolute separation of concerns.
+                        </li>
+                        <li>Optimized media loading speeds by offloading static assets and product images to <b>AWS
+                                S3</b>, efficiently distributed via <b>CloudFront CDN</b>.</li>
+                        <li>Automated the entire backend deployment lifecycle by configuring fully automated pipelines
+                            using <b>GitHub Actions CI/CD</b>.</li>
+                    </ul>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3 class="project-title">📅 Eventee (Commercial Rental Platform)</h3>
+                        <div class="project-tags">
+                            <span class="tag">Flutter</span>
+                            <span class="tag">Dart</span>
+                            <span class="tag">State Management</span>
+                            <span class="tag">REST API</span>
+                        </div>
+                    </div>
+                    <p class="project-desc">A specialized commercial mobile application focused on product rental and
+                        leasing services. The platform allows users to browse catalog items and lease them for custom,
+                        user-defined time frames with dynamic pricing structures.</p>
+                    <p class="achievements-title">Key Technical Solutions & Achievements:</p>
+                    <ul class="achievements-list">
+                        <li>Developed a highly intuitive and interactive interface using <b>Flutter</b> featuring
+                            customized calendar and date-range pickers for accurate duration selection.</li>
+                        <li>Implemented dynamic client-side calculations to instantly display real-time pricing
+                            configurations based on varying rental durations (daily/hourly rates).</li>
+                        <li>Ensured smooth asset status workflows (Available, Rented, Maintenance) through responsive UI
+                            updates and strict data validation </li>
+                        <li>Integrated securely with backend RESTful APIs to parse, structure, and display real-time
+                            rental item availability data and handle user reservations.</li>
+                    </ul>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3 class="project-title">🎓 Freelance Academic & Graduation Projects</h3>
+                        <div class="project-tags">
+                            <span class="tag">Full-Stack Development</span>
+                            <span class="tag">Flutter</span>
+                            <span class="tag">Node.js</span>
+                            <span class="tag">Rapid Prototyping</span>
+                        </div>
+                    </div>
+                    <p class="project-desc">Designed, architected, and delivered multiple full-stack mobile applications
+                        and custom software solutions for university graduation teams, translating complex academic
+                        ideas into fully functioning, production-ready prototypes.</p>
+                    <p class="achievements-title">Key Technical Solutions & Achievements:</p>
+                    <ul class="achievements-list">
+                        <li>Successfully gathered requirements and delivered diverse software architectures under tight
+                            academic deadlines, maintaining high code standards and system reliability.</li>
+                        <li>Implemented robust full-stack implementations involving <b>Flutter</b> for mobile frontends
+                            and <b>Node.js / RESTful APIs</b> for server-side logic and business workflows.</li>
+                        <li>Empowered multiple graduation teams to achieve exceptional evaluations by providing clean,
+                            well-documented source code and highly stable app performance during live project defenses.
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3 class="project-title">🚀 Full-Stack Capstone & Bootcamp Projects</h3>
+                        <div class="project-tags">
+                            <span class="tag">Meraki Academy</span>
+                            <span class="tag">Luminus (LTUC)</span>
+                            <span class="tag">Mobile & Web</span>
+                            <span class="tag">Agile/Scrum</span>
+                        </div>
+                    </div>
+                    <p class="project-desc">Developed and launched several hands-on intensive applications during
+                        rigorous, industry-aligned training programs at Meraki Academy and Luminus Technical University
+                        College, simulating real-world engineering environments.</p>
+                    <p class="achievements-title">Key Technical Solutions & Achievements:</p>
+                    <ul class="achievements-list">
+                        <li>Built end-to-end applications from conceptualization to execution, utilizing modern web and
+                            mobile tech stacks to solve practical real-world problems.</li>
+                        <li>Collaborated in fast-paced team environments using <b>Agile/Scrum</b> methodologies,
+                            masterfully handling Git workflows, code reviews, and cross-functional development tasks.
+                        </li>
+                        <li>Strengthened foundational engineering principles in asynchronous programming, advanced state
+                            management, stateful widget Lifecycles, and relational database optimization.</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <footer>
+        <div class="container">
+            <p>© 2026 Moawiah Aldweri. Built with passion for robust mobile and cloud ecosystems.</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>
